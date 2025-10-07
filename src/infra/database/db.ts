@@ -5,13 +5,13 @@ declare global {
 }
 
 let prisma: PrismaClient;
-if (process.env.NODE_ENV === 'development') {
-  prisma = global.cachedPrisma;
-} else {
+if (process.env.NODE_ENV === 'production') {
   if (!global.cachedPrisma) {
     global.cachedPrisma = new PrismaClient();
   }
-  prisma = global.cachedPrisma
+  prisma = global.cachedPrisma;
+} else {
+  prisma = new PrismaClient();
 }
 
 export const db = prisma;

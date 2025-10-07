@@ -11,6 +11,7 @@ import {
 import { env } from "@/infra/validations/env";
 import { userRoutes } from "./routes/user-routes";
 import { taskRoutes } from "./routes/task-routes";
+import { apiInfoRoute } from "./routes/api-info-route";
 
 const app = fastify().withTypeProvider<ZodTypeProvider>();
 
@@ -38,6 +39,7 @@ if (env.NODE_ENV === "development") {
 
 app.register(userRoutes);
 app.register(taskRoutes);
+app.register(apiInfoRoute);
 
 app.listen({ port: env.PORT }, () => {
   console.log(`🚀 Server is running on ${env.BASE_URL}`);
