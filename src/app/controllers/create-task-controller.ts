@@ -3,6 +3,7 @@ import { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import z from "zod";
 import { createTaskUseCase } from "@/app/use-cases/create-task-use-case";
 import { TaskAlreadyExistsError } from "@/app/use-cases/errors/tasks-errors";
+import { Prisma } from "@prisma/client";
 
 export const createTaskController: FastifyPluginAsyncZod = async (app) => {
   app.post(
@@ -36,7 +37,7 @@ export const createTaskController: FastifyPluginAsyncZod = async (app) => {
       } catch (error) {
         if (error instanceof TaskAlreadyExistsError) {
           return reply.status(409).send({ message: error.message });
-        }
+        } 
         return reply
           .status(500)
           .send({ message: "Something went wrong", error });

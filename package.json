@@ -5,11 +5,11 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/app/http/server.ts",
-    "build": "tsc",
+    "build": "tsup src --out-dir dist --format cjs,esm --dts --clean",
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
-    "start": "node env-file=.env dist/src/app/http/server.js"
+    "start": "node dist/app/http/server.js"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +17,7 @@
   "devDependencies": {
     "@types/node": "^24.7.0",
     "prisma": "^6.16.3",
+    "tsup": "^8.5.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   },
