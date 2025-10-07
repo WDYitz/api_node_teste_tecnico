@@ -1,8 +1,8 @@
 import { taskSchema } from "@/infra/validations/task-schema";
 import { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import z from "zod";
-import { TaskNotFoundError } from "../use-cases/errors/tasks-errors";
-import { updateTaskByIdUseCase } from "../use-cases/update-task-by-id-use-case";
+import { TaskNotFoundError } from "@/app/use-cases/errors/tasks-errors";
+import { updateTaskByIdUseCase } from "@/app/use-cases/update-task-by-id-use-case";
 
 export const updateTaskByIdController: FastifyPluginAsyncZod = async (app) => {
   app.put(

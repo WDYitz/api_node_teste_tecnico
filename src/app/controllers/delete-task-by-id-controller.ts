@@ -1,7 +1,7 @@
 import { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import z from "zod";
-import { deleteTaskByIdUseCase } from "../use-cases/delete-task-by-id-use-case";
-import { TaskNotFoundError } from "../use-cases/errors/tasks-errors";
+import { deleteTaskByIdUseCase } from "@/app/use-cases/delete-task-by-id-use-case";
+import { TaskNotFoundError } from "@/app/use-cases/errors/tasks-errors";
 
 export const deleteTaskByIdController: FastifyPluginAsyncZod = async (app) => {
   app.delete(
@@ -24,6 +24,10 @@ export const deleteTaskByIdController: FastifyPluginAsyncZod = async (app) => {
     },
     async (request, reply) => {
       const { id } = request.params;
+
+      if(!id) {
+        return reply.status(400).send({ message: "Task id is required" });
+      }
 
       try {
         await deleteTaskByIdUseCase(id);

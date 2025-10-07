@@ -1,8 +1,8 @@
 import { taskSchema } from "@/infra/validations/task-schema";
 import { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import z from "zod";
-import { createTaskUseCase } from "../use-cases/create-task-use-case";
-import { TaskAlreadyExistsError } from "../use-cases/errors/tasks-errors";
+import { createTaskUseCase } from "@/app/use-cases/create-task-use-case";
+import { TaskAlreadyExistsError } from "@/app/use-cases/errors/tasks-errors";
 
 export const createTaskController: FastifyPluginAsyncZod = async (app) => {
   app.post(

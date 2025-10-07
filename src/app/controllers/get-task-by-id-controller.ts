@@ -1,7 +1,7 @@
 import { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import z from "zod";
-import { TaskNotFoundError } from "../use-cases/errors/tasks-errors";
-import { getTaskByIdUseCase } from "../use-cases/get-task-by-id-use-case";
+import { TaskNotFoundError } from "@/app/use-cases/errors/tasks-errors";
+import { getTaskByIdUseCase } from "@/app/use-cases/get-task-by-id-use-case";
 
 export const getTaskByIdController: FastifyPluginAsyncZod = async (app) => {
   app.get(
