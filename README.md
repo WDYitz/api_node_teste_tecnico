@@ -170,8 +170,19 @@ api_node_teste_tecnico/
 │   │   │       ├── task-routes.ts
 │   │   │       └── user-routes.ts
 │   │   └── use-cases/             # Casos de uso da aplicação
-│   │       ├── errors/            # Tratamento de erros
-│   │       └── [diversos use-cases]
+│   │       ├── create-task-use-case.ts        # Criar nova tarefa
+│   │       ├── create-user-use-case.ts        # Criar novo usuário
+│   │       ├── delete-task-by-id-use-case.ts  # Deletar tarefa por ID
+│   │       ├── delete-user-by-id-use-case.ts  # Deletar usuário por ID
+│   │       ├── get-task-by-id-use-case.ts     # Buscar tarefa por ID
+│   │       ├── get-tasks-use-case.ts          # Listar todas as tarefas
+│   │       ├── get-user-by-id-use-case.ts     # Buscar usuário por ID
+│   │       ├── get-users-use-case.ts          # Listar todos os usuários
+│   │       ├── update-task-by-id-use-case.ts  # Atualizar tarefa por ID
+│   │       ├── update-user-by-id-use-case.ts  # Atualizar usuário por ID
+│   │       └── errors/            # Tratamento de erros
+│   │           ├── tasks-errors.ts            # Erros relacionados a tarefas
+│   │           └── users-errors.ts            # Erros relacionados a usuários
 │   └── infra/
 │       ├── database/
 │       │   └── db.ts              # Configuração do Prisma
@@ -244,8 +255,8 @@ Invoke-WebRequest -Uri http://localhost:3333/tasks -Method POST -ContentType "ap
 | Desenvolvimento | `pnpm dev` | Inicia o servidor em modo desenvolvimento |
 | Build | `pnpm build` | Compila o projeto TypeScript |
 | Start | `pnpm start` | Inicia o servidor em produção |
-| Migração DB | `pnpm db:migrate` | Executa migrações do banco |
-| Gerar Cliente | `pnpm db:generate` | Gera o cliente Prisma |
+| DB Migration | `pnpm db:migrate` | Executa migrações do banco |
+| Generate | `pnpm db:generate` | Gera o cliente Prisma |
 | Prisma Studio | `pnpm db:studio` | Abre interface visual do banco |
 
 ## 🗃️ Prisma Studio
@@ -257,6 +268,31 @@ pnpm db:studio
 ```
 
 Acesse: `http://localhost:5555`
+
+## 🔧 Use Cases (Casos de Uso)
+
+A aplicação é organizada em **use cases** que encapsulam a lógica de negócio específica de cada operação:
+
+### 👥 Use Cases de Usuários
+
+| Use Case | Arquivo | Responsabilidade |
+|----------|---------|------------------|
+| **Criar Usuário** | `create-user-use-case.ts` | Valida e cria um novo usuário no sistema |
+| **Listar Usuários** | `get-users-use-case.ts` | Busca e retorna todos os usuários cadastrados |
+| **Buscar Usuário** | `get-user-by-id-use-case.ts` | Encontra um usuário específico pelo ID |
+| **Atualizar Usuário** | `update-user-by-id-use-case.ts` | Atualiza dados de um usuário existente |
+| **Deletar Usuário** | `delete-user-by-id-use-case.ts` | Remove um usuário e suas tarefas (cascade) |
+
+### 📋 Use Cases de Tarefas
+
+| Use Case | Arquivo | Responsabilidade |
+|----------|---------|------------------|
+| **Criar Tarefa** | `create-task-use-case.ts` | Valida e cria uma nova tarefa para um usuário |
+| **Listar Tarefas** | `get-tasks-use-case.ts` | Busca e retorna todas as tarefas do sistema |
+| **Buscar Tarefa** | `get-task-by-id-use-case.ts` | Encontra uma tarefa específica pelo ID |
+| **Atualizar Tarefa** | `update-task-by-id-use-case.ts` | Atualiza dados de uma tarefa existente |
+| **Deletar Tarefa** | `delete-task-by-id-use-case.ts` | Remove uma tarefa específica |
+
 
 ## 🏗️ Arquitetura
 
