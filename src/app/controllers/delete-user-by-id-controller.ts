@@ -1,7 +1,7 @@
 import { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import z from "zod";
-import { deleteUserByIdUseCase } from "../use-cases/delete-user-by-id-use-case";
-import { UserNotFoundError } from "../use-cases/errors/users-errors";
+import { deleteUserByIdUseCase } from "@/app/use-cases/delete-user-by-id-use-case";
+import { UserNotFoundError } from "@/app/use-cases/errors/users-errors";
 
 export const deleteUserByIdController: FastifyPluginAsyncZod = async (app) => {
   app.delete(

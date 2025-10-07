@@ -1,8 +1,8 @@
 import { userSchema } from "@/infra/validations/user-schema";
 import { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import z from "zod";
-import { createUserUseCase } from "../use-cases/create-user-use-case";
-import { UserAlreadyExistsError } from "../use-cases/errors/users-errors";
+import { createUserUseCase } from "@/app/use-cases/create-user-use-case";
+import { UserAlreadyExistsError } from "@/app/use-cases/errors/users-errors";
 
 export const createUserController: FastifyPluginAsyncZod = async (app) => {
   app.post(
@@ -12,7 +12,6 @@ export const createUserController: FastifyPluginAsyncZod = async (app) => {
         tags: ["Users"],
         summary: "Create a new user",
         description: "Endpoint to create a new user",
-
         body: userSchema,
         response: {
           201: z.object({ message: z.string() }),

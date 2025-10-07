@@ -1,7 +1,7 @@
 import { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import z from "zod";
-import { UserNotFoundError } from "../use-cases/errors/users-errors";
-import { getUserByIdUseCase } from "../use-cases/get-user-by-id-use-case";
+import { UserNotFoundError } from "@/app/use-cases/errors/users-errors";
+import { getUserByIdUseCase } from "@/app/use-cases/get-user-by-id-use-case";
 
 export const getUserByIdController: FastifyPluginAsyncZod = async (app) => {
   app.get(

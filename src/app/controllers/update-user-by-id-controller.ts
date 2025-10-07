@@ -1,8 +1,8 @@
 import { userSchema } from "@/infra/validations/user-schema";
 import { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import z from "zod";
-import { UserNotFoundError } from "../use-cases/errors/users-errors";
-import { updateUserByIdUseCase } from "../use-cases/update-user-by-id-use-case";
+import { UserNotFoundError } from "@/app/use-cases/errors/users-errors";
+import { updateUserByIdUseCase } from "@/app/use-cases/update-user-by-id-use-case";
 
 export const updateUserByIdController: FastifyPluginAsyncZod = async (app) => {
   app.put(
@@ -31,7 +31,7 @@ export const updateUserByIdController: FastifyPluginAsyncZod = async (app) => {
       const { id } = request.params;
       const { name, email } = userSchema.parse(request.body);
 
-      if (!name && !email) {
+      if (!name || !email || email.length === 0) {
         return reply.status(400).send({
           message: "At least one of 'name' or 'email' must be provided",
         });

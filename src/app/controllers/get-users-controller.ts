@@ -1,7 +1,7 @@
 import { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import z from "zod";
-import { UserNotFoundError, UsersNotFoundError } from "../use-cases/errors/users-errors";
-import { getUsersUseCase } from "../use-cases/get-users-use-case";
+import { UsersNotFoundError } from "@/app/use-cases/errors/users-errors";
+import { getUsersUseCase } from "@/app/use-cases/get-users-use-case";
 
 export const getUsersController: FastifyPluginAsyncZod = async (app) => {
   app.get(
@@ -29,10 +29,11 @@ export const getUsersController: FastifyPluginAsyncZod = async (app) => {
       } catch (error) {
         if (error instanceof UsersNotFoundError) {
           return reply.status(404).send({ message: error.message });
+        } else {
+          return reply
+            .status(500)
+            .send({ message: "Something went wrong", error });
         }
-        return reply
-          .status(500)
-          .send({ message: "Something went wrong", error });
       }
     }
   );
